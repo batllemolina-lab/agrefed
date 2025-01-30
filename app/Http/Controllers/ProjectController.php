@@ -71,12 +71,14 @@ class ProjectController extends Controller
             'project_name' => 'required',
             'kvalue' => 'required|integer|between:0,100',
             'copy_emails' => [
-                'nullable',  // Opcional
-                'regex:/^([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6})(;([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}))*$/', // Formato válido para emails separados por punto y coma
+                'nullable',
+                'regex:/^([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6})(;([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}))*$/',
+                'max:490',
             ],
         ], [
             'kvalue.between' => "El valor de kvalue debe estar entre 0 y 100",
-            'copy_emails.regex' => 'El formato de los correos electrónicos no es válido (asegúrese de que estén separados por punto y coma)',
+            'copy_emails.regex' => 'El formato de los correos electrónicos no es válido (asegúrese de que estén separados por punto y coma y que cada correo tenga un formato correcto)',
+            'copy_emails.max' => 'El campo de correos electrónicos no puede exceder los 490 caracteres',
         ]);
 
         ///guarda archivo excel 
@@ -256,13 +258,15 @@ class ProjectController extends Controller
             'project_name' => 'required',
             'kvalue' => 'required|integer|between:0,100',
             'copy_emails' => [
-            'nullable',
-            'regex:/^([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6})(;([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}))*$/',
+                'nullable',
+                'regex:/^([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6})(;([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}))*$/',
+                'max:490',
             ],
         ], [
-            'kvalue.between' => "El valor introducido debe estar entre 0 y 100",
-            'copy_emails.regex' => 'El formato de los correos electrónicos no es válido (asegúrese de que estén separados por punto y coma)',
-        ],);
+            'kvalue.between' => "El valor de kvalue debe estar entre 0 y 100",
+            'copy_emails.regex' => 'El formato de los correos electrónicos no es válido (asegúrese de que estén separados por punto y coma y que cada correo tenga un formato correcto)',
+            'copy_emails.max' => 'El campo de correos electrónicos no puede exceder los 490 caracteres',
+        ]);
 
         /* $kvalue = $request->get('kvalue'); */
 
