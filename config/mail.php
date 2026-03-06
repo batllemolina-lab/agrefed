@@ -19,7 +19,7 @@ return [
         "address" => "no-reply@agefred.gestionproyectos.online",
         "name" => "Agefred"
     ),
-    "username" => "sblue-agefred@scsolutions.es",
-    "password" => "xsmtpsib-8e2d4d5cae8af269d9f52aff060c23471ebf7f40fe7f6184adc7685fd1ed5420-FkK9s7RT2ANQXdy4",
+    "username" => "a0920f001@smtp-brevo.com",
+    "password" => "xsmtpsib-a39fc5606e2f87bb7922dba2897c5eb59d5c75d9ae0f5cabe05aaea44cd94713-VPZetSGeZvkf6vcL",
     "sendmail" => "/usr/sbin/sendmail -bs"
 ];
